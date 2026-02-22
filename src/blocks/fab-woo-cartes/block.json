@@ -1,0 +1,264 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fab-woo/fab-woo-cartes",
+  "version": "1.0.0",
+  "title": "Fab Woo - Cartes Produits",
+  "category": "woocommerce",
+  "icon": "cart",
+  "description": "Affiche des produits WooCommerce sous forme de cartes personnalisables avec animations avancées.",
+  "keywords": ["woocommerce", "produits", "carte", "ecommerce", "shop"],
+  "textdomain": "fab-woo-cartes",
+  "attributes": {
+    "conteneurGeneral": {
+      "type": "object",
+      "default": {
+        "base": {
+          "produitsSource": "tous",
+          "categorieId": 0,
+          "produitId": 0,
+          "marque": "",
+          "tag": "",
+          "produitsMax": 12,
+          "typeConteneur": "flex-row"
+        },
+        "dimensions": {
+          "largeur": "100%",
+          "hauteur": "auto"
+        },
+        "marges": {
+          "padding": [20, 20, 20, 20],
+          "gap": 20
+        },
+        "styles": {
+          "bordureActive": false,
+          "bordureType": "solid",
+          "bordureEpaisseur": 1,
+          "bordureCouleur": "#e0e0e0",
+          "bordureRadius": 8,
+          "backgroundColor": "#f8f9fa",
+          "backgroundImage": "",
+          "backgroundSize": "cover",
+          "filtreOverlay": false
+        },
+        "tri": {
+          "actif": false,
+          "type": "date-desc",
+          "titre": "Trier par",
+          "position": "center"
+        }
+      }
+    },
+    "carte": {
+      "type": "object",
+      "default": {
+        "arrangement": [1, 2, 3, 4, 5],
+        "dimensions": {
+          "largeur": 300,
+          "hauteur": 450
+        },
+        "marges": {
+          "margin": [0, 0, 0, 0],
+          "padding": [15, 15, 15, 15],
+          "gap": 10
+        },
+        "styles": {
+          "bordureType": "solid",
+          "bordureEpaisseur": 1,
+          "bordureRadius": 12,
+          "bordureCouleur": "#e0e0e0",
+          "backgroundColor": "#ffffff",
+          "ombreActive": true,
+          "ombreCouleur": "rgba(0,0,0,0.1)",
+          "ombreBlur": 10,
+          "ombreSpread": 0,
+          "ombreX": 0,
+          "ombreY": 4
+        },
+        "animation": {
+          "declencheur": "hover",
+          "type": "scale"
+        },
+        "badges": {
+          "badgeDefaut": {
+            "actif": true,
+            "libelle": "PROMO",
+            "afficherTaux": true,
+            "bgColor": "#e53935",
+            "textColor": "#ffffff",
+            "position": "top-left"
+          },
+          "tags": [],
+          "pins": []
+        }
+      }
+    },
+    "sectionImage": {
+      "type": "object",
+      "default": {
+        "mode": "image",
+        "sliderActif": false,
+        "dimensions": {
+          "largeur": "100%",
+          "hauteur": 200
+        },
+        "offset": {
+          "actif": false,
+          "x": 0,
+          "y": 0
+        },
+        "styles": {
+          "bordureActive": false,
+          "ombreActive": false,
+          "borderRadius": 8
+        },
+        "animation": {
+          "declencheur": "hover",
+          "type": "zoom"
+        }
+      }
+    },
+    "sectionTitre": {
+      "type": "object",
+      "default": {
+        "dimensions": {
+          "largeur": "100%"
+        },
+        "position": {
+          "alignement": "left",
+          "marges": [10, 0, 5, 0]
+        },
+        "style": {
+          "backgroundColor": "transparent",
+          "typographie": {
+            "font": "inherit",
+            "size": "18px",
+            "weight": "600",
+            "color": "#1a1a1a",
+            "style": "normal"
+          },
+          "bordureActive": false
+        },
+        "animation": {
+          "actif": false
+        }
+      }
+    },
+    "sectionDescription": {
+      "type": "object",
+      "default": {
+        "dimensions": {
+          "largeur": "100%"
+        },
+        "position": {
+          "alignement": "left",
+          "marges": [0, 0, 10, 0]
+        },
+        "style": {
+          "backgroundColor": "transparent",
+          "typographie": {
+            "size": "14px",
+            "color": "#666666",
+            "style": "normal"
+          },
+          "bordureActive": false,
+          "limiteMots": 20,
+          "typePoints": "..."
+        },
+        "animation": {
+          "actif": false
+        }
+      }
+    },
+    "sectionPrix": {
+      "type": "object",
+      "default": {
+        "base": {
+          "texteAvant": "",
+          "afficherRemise": true,
+          "afficherPourcentage": true
+        },
+        "dimensions": {
+          "largeur": "100%",
+          "hauteur": "auto"
+        },
+        "position": {
+          "alignement": "left",
+          "marges": [10, 0, 15, 0]
+        },
+        "style": {
+          "backgroundColor": "transparent",
+          "typographie": {
+            "font": "inherit",
+            "size": "22px",
+            "weight": "700",
+            "color": "#1a1a1a"
+          },
+          "prixBarreColor": "#999999",
+          "bordureActive": false,
+          "stylePrixBarre": "line-through"
+        },
+        "animation": {
+          "actif": false
+        }
+      }
+    },
+    "sectionBouton": {
+      "type": "object",
+      "default": {
+        "dimensions": {
+          "largeur": "100%",
+          "hauteur": 48
+        },
+        "contenu": {
+          "texteOptions": "Voir les options",
+          "textePanier": "Ajouter au panier",
+          "iconeActive": true,
+          "iconeType": "cart"
+        },
+        "position": {
+          "alignementBouton": "stretch",
+          "alignementTexte": "center",
+          "positionIcone": "before"
+        },
+        "style": {
+          "options": {
+            "backgroundColor": "#1a1a1a",
+            "border": "none",
+            "borderRadius": 8,
+            "textColor": "#ffffff",
+            "ombreActive": false
+          },
+          "panier": {
+            "backgroundColor": "#2563eb",
+            "border": "none",
+            "borderRadius": 8,
+            "textColor": "#ffffff",
+            "ombreActive": false
+          }
+        },
+        "animation": {
+          "actif": true,
+          "type": "hover-lift"
+        }
+      }
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "color": {
+      "background": false,
+      "text": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,193 @@
+/**
+ * Fab Woo Cartes - Styles frontend (style.scss)
+ */
+
+.fab-woo-cartes-wrapper {
+    width: 100%;
+}
+
+.fab-woo-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.fab-product-card {
+    position: relative;
+    transition: all 0.3s ease;
+    
+    // Animations au survol
+    &:hover {
+        transform: translateY(-4px);
+    }
+    
+    &[data-animation="scale"]:hover {
+        transform: scale(1.02);
+    }
+    
+    &[data-animation="lift"]:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    &[data-animation="tilt"]:hover {
+        transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+    }
+    
+    &[data-animation="glow"]:hover {
+        box-shadow: 0 0 30px rgba(37, 99, 235, 0.4) !important;
+    }
+}
+
+.fab-product-image {
+    position: relative;
+    overflow: hidden;
+    
+    a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .fab-product-img {
+        transition: transform 0.4s ease;
+    }
+    
+    &:hover .fab-product-img {
+        transform: scale(1.08);
+    }
+}
+
+.fab-product-title {
+    a {
+        color: inherit;
+        text-decoration: none;
+        
+        &:hover {
+            color: #2563eb;
+        }
+    }
+}
+
+.fab-badge-promo {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+// Boutons
+.fab-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.fab-add-to-cart-btn {
+    &.fab-loading {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+    
+    &.fab-success {
+        background-color: #10b981 !important;
+    }
+    
+    &.fab-error {
+        background-color: #e53935 !important;
+    }
+}
+
+.fab-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Messages d'erreur/vide
+.fab-woo-error,
+.fab-woo-empty {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #666;
+}
+
+.fab-woo-error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+// Swiper customization
+.fab-swiper-container {
+    width: 100%;
+    height: 100%;
+    
+    .swiper-button-next,
+    .swiper-button-prev {
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.5);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        
+        &::after {
+            font-size: 14px;
+        }
+    }
+    
+    .swiper-pagination-bullet {
+        background: #ffffff;
+        opacity: 0.5;
+        
+        &-active {
+            opacity: 1;
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .fab-woo-container {
+        gap: 16px !important;
+        padding: 16px !important;
+    }
+    
+    .fab-product-card {
+        width: 100% !important;
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fab-product-card {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,83 @@
+/**
+ * Fab Woo Cartes - Styles de l'éditeur (editor.scss)
+ */
+
+.fab-woo-cartes-editor {
+    width: 100%;
+    
+    .fab-woo-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+    }
+    
+    .fab-product-card-preview {
+        cursor: pointer;
+        
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        img {
+            transition: transform 0.3s ease;
+        }
+        
+        &:hover img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+// Tabs personnalisés
+.fab-woo-tabs {
+    .components-tab-panel__tabs {
+        display: flex;
+        border-bottom: 1px solid #e0e0e0;
+        margin-bottom: 16px;
+        
+        button {
+            flex: 1;
+            padding: 12px 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:hover {
+                color: #1a1a1a;
+                background: #f5f5f5;
+            }
+            
+            &.is-active {
+                color: #007cba;
+                border-bottom-color: #007cba;
+            }
+        }
+    }
+}
+
+// Panel body styles
+.components-panel__body {
+    .components-base-control {
+        margin-bottom: 16px;
+    }
+    
+    .components-color-palette {
+        margin-bottom: 16px;
+    }
+}
+
+// Placeholder styles
+.components-placeholder {
+    min-height: 200px;
+    
+    .components-spinner {
+        margin: 0 auto 16px;
+    }
+}
